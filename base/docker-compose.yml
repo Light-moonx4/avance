@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16
+    container_name: gym_db
+    restart: always
+    environment:
+      POSTGRES_USER: gym_admin
+      POSTGRES_PASSWORD: gym_pass123
+      POSTGRES_DB: gym_app_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  db_data:
